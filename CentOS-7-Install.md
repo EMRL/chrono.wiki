@@ -10,13 +10,17 @@ GRANT ALL ON chrono.* TO 'chrono'@'localhost' IDENTIFIED BY 'chrono';
 FLUSH PRIVILEGES;" | mysql -u root -p
 ```
 
-Import data:
+Import the empty database schema:
 
 ```
-mysql -u chrono -p chrono < ~/emrl_projectmanager.sql
+mysql -u chrono -p chrono < db/chrono.sql
 ```
 
-Make sure to change the hostname in the companies table to reflect the name of your host.
+Make sure to add the local hostname, domain, and admin user in the companies table to reflect the name of your host.
+
+```
+echo "INSERT INTO `chrono`.`companies` (`id`, `name`, `contact_email`, `contact_name`, `created_at`, `updated_at`, `subdomain`, `show_wiki`, `show_forum`, `show_chat`, `show_messaging`, `restricted_userlist`) VALUES ('1', 'Company Name', 'admin@company.com', 'admin', '2017-08-18 00:00:00.000000', '2017-08-18 00:00:00.000000', 'localhost', '1', '1', '1', '1', '0');" | mysql -u root -p
+```
 
 ## Install Ruby Version Manager (RVM)
 
@@ -72,6 +76,15 @@ yum install ImageMagick;
 yum install ImageMagick-devel;
 gem install rmagick -v 2.12.2;
 ```
+## Configuration
+Configuration is setup in the following files:
+```
+config/database.yml-example
+config/environment.rb-example
+config/juggernaut-server.yml-example
+config/ferret-server.yml-example
+```
+Edit them to reflect your local setup, and save copies of them removing the `-example` from the end of their file names.
 
 ## Launch the Server
 
@@ -96,7 +109,7 @@ If you don't want to use the startup script ./chrono.sh start , running these se
 
 After you have launched the server, point a browser to http://hostname.yourdomain.com:3000 and see if it works.
 
-Proxy Setup
+## Proxy Setup
 
 Having to go through port 3000 kinda sucks. You can configure Apache to to setup a proxy so it's not needed. Add the following code to `/etc/httpd/conf/httpd.conf`
 
@@ -140,7 +153,7 @@ will persist across reboots:
 setsebool -P httpd_can_network_connect 1
 ```
  
-##Email Integration
+## Email Integration
 
 The setup consists of two steps; first setup a
 
