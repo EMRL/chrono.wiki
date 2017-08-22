@@ -16,20 +16,17 @@ Import the empty database schema:
 mysql -u chrono -p chrono < db/chrono.sql
 ```
 
-Make sure to add the local hostname, domain, and admin user in the companies table to reflect the name of your host.
-
-```
-echo "INSERT INTO `chrono`.`companies` (`id`, `name`, `contact_email`, `contact_name`, `created_at`, `updated_at`, `subdomain`, `show_wiki`, `show_forum`, `show_chat`, `show_messaging`, `restricted_userlist`) VALUES ('1', 'Company Name', 'admin@company.com', 'admin', '2017-08-18 00:00:00.000000', '2017-08-18 00:00:00.000000', 'localhost', '1', '1', '1', '1', '0');" | mysql -u root -p
-```
+Make sure to add/edit the local hostname, domain, and admin user in the companies table to reflect the name of your host.
 
 ## Install Ruby Version Manager (RVM)
 
-RVM is a command-line tool which allows you to easily install, manage, and work with multiple ruby environments from interpreters to sets of gems. Super handy with all the outdated crap in this app.
+[RVM](https://rvm.io/rvm/install) is a command-line tool which allows you to easily install, manage, and work with multiple ruby environments from interpreters to sets of gems. Super handy with all the outdated crap in this app.
 
 ```
 gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB;
-\curl -sSL https://get.rvm.io | bash -s stable /usr/local/rvm/bin/rvm install 1.8.7; 
-/usr/local/rvm/bin/rvm alias create default ruby-1.8.7
+curl -sSL https://get.rvm.io;
+rvm install 1.8.7; 
+rvm alias create default ruby-1.8.7
 ```
 
 ## Install Gems
@@ -99,7 +96,7 @@ This basically runs three seperate ruby services that make up the app:
 Mongrel - this is the primary app server, and runs on port 3000 by default.
 Ferret - an information retrieval library. When importing our large database, it takes quite some time to generate it's full index.
 Juggernaut - handles data being pushed to the client, giving real-time updates.
-If you don't want to use the startup script ./chrono.sh start , running these services directly from the command line can be done like so:
+If you don't want to use the startup script, running these services directly from the command line can be done like so:
 
 ```
 ./script/ferret_server start
