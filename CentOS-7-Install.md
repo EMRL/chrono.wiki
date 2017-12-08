@@ -12,6 +12,7 @@ FLUSH PRIVILEGES;" | mysql -u root -p
 
 Import the empty database schema:
 
+> Change the value of `` `companies`.`subdomain` `` to match your subdomain if it is not `www`.
 ```
 mysql -u chrono -p chrono < db/chrono.sql
 ```
