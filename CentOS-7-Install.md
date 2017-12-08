@@ -135,6 +135,40 @@ Here's another option:
 </VirtualHost>
 ```
 
+Here's what our server is currently using for port 80:
+
+```
+ServerName projects.emrl.com
+ProxyRequests On
+<Proxy *>
+  Order Allow,Deny
+  Allow from all
+</Proxy>
+RewriteEngine On
+
+RewriteCond %{SERVER_NAME} =projects.emrl.com
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+ProxyPassReverse / https://projects.emrl.com:3000/
+```
+
+...and for port 443:
+
+```
+ServerName projects.emrl.com
+ProxyRequests On
+<Proxy *>
+  Order Allow,Deny
+  Allow from all
+</Proxy>
+RewriteEngine On
+RewriteRule ^/(.*)$ http://projects.emrl.com:3000/$1 [P,NC]
+ProxyPassReverse / http://projects.emrl.com:3000/
+SSLCertificateFile /etc/letsencrypt/live/projects.emrl.com/cert.pem
+SSLCertificateKeyFile /etc/letsencrypt/live/projects.emrl.com/privkey.pem
+Include /etc/letsencrypt/options-ssl-apache.conf
+SSLCertificateChainFile /etc/letsencrypt/live/projects.emrl.com/chain.pem
+```
+
 If it throws a 503 error: 
 
 To fix this, first test by setting the boolean dynamically (not permanent yet): 
