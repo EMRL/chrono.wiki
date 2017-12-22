@@ -73,6 +73,7 @@ Then install ImageMagick:
 yum install ImageMagick;
 yum install ImageMagick-devel;
 gem install rmagick -v 2.12.2;
+# If gem fails to install, try version 1.15.13 instead
 ```
 ## Configuration
 Configuration is setup in the following files:
