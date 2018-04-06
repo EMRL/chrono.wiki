@@ -203,3 +203,19 @@ chrono: "|/path/to/chrono/script/runner -e production 'Mailman.receive(STDIN.rea
 ```
 
 Make sure to `cd /etc/mail; make; make restart` after the changes are made.
+
+If the above does not work, try the following.
+
+Create file `/usr/local/bin/chrono_mail`
+
+```
+source $(/usr/local/rvm/bin/rvm 1.8.7 do /usr/local/rvm/bin/rvm env --path)
+/path/to/chrono/script/runner -e production 'Mailman.receive(STDIN.read)'
+```
+
+Make it executable `chmod +x /usr/local/bin/chrono_mail`
+
+Update alias to
+```
+chrono: "|/usr/local/bin/chrono_mail"
+```
